@@ -1,0 +1,498 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Django Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'frontend/css/styles.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            Django API
+        </div>
+        <div class="header-title">Documentation v1.0</div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Démarrage</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#introduction" class="active">Introduction</a></li>
+                    <li><a href="#base-url">Base URL</a></li>
+                    <li><a href="#authentification">Authentification</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Ressources</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#produits">Produits</a></li>
+                    <li><a href="#profil">Profil Utilisateur</a></li>
+                    <li><a href="#exemples">Exemples</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="hero">
+                <div class="hero-badge">API REST</div>
+                <h1>Documentation de l'API</h1>
+                <p>Bienvenue sur la documentation officielle de l'API Django. Ce guide vous permettra d'intégrer facilement notre backend dans vos applications.</p>
+            </section>
+
+            <section id="introduction" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    Introduction
+                </h2>
+                <div class="card">
+                    <p class="card-title">Vue d'ensemble</p>
+                    <p>Notre API RESTful permet de gérer les produits et l'authentification des utilisateurs. Toutes les requêtes doivent être au format JSON et les réponses sont également au format JSON.</p>
+                    <div class="info-box">
+                        <div class="info-box-title">Note importante</div>
+                        <p>Certaines routes nécessitent une authentification via un token JWT. Incluez le token dans l'en-tête Authorization: Bearer &lt;token&gt;</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="base-url" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                    Base URL
+                </h2>
+                <div class="card">
+                    <p class="card-title">Point de terminaison</p>
+                    <p>Toutes les requêtes API doivent utiliser l'URL de base suivante :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Base URL</span>
+                        </div>
+                        <span class="endpoint-url">http://127.0.0.1:8000</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="authentification" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Authentification
+                </h2>
+                <div class="card">
+                    <p class="card-title">Endpoints disponibles</p>
+                    <table class="endpoint-table">
+                        <thead>
+                            <tr>
+                                <th>Méthode</th>
+                                <th>Endpoint</th>
+                                <th>URL Postman</th>
+                                <th>Description</th>
+                                <th>Auth</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method-badge method-post">POST</span></td>
+                                <td><span class="endpoint-url">/api/auth/register/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/register/</code></td>
+                                <td>Inscription d'un nouvel utilisateur</td>
+                                <td>Non</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-post">POST</span></td>
+                                <td><span class="endpoint-url">/api/auth/token/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/token/</code></td>
+                                <td>Connexion et obtention des tokens</td>
+                                <td>Non</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-post">POST</span></td>
+                                <td><span class="endpoint-url">/api/auth/token/refresh/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/token/refresh/</code></td>
+                                <td>Rafraîchir le token d'accès</td>
+                                <td>Non</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Inscription d'un utilisateur</p>
+                    <p>Créez un nouveau compte utilisateur en envoyant les informations requises. Le mot de passe doit contenir au moins 8 caractères.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">POST http://127.0.0.1:8000/api/auth/register/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "motdepasse123"
+}</pre>
+                    </div>
+                    <div class="response-example">
+                        <div class="response-title">Réponse attendue (201 Created)</div>
+                        <div class="code-block">
+<pre>{
+  "id": 1,
+  "username": "johndoe",
+  "email": "john@example.com"
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Connexion</p>
+                    <p>Obtenez un token d'accès en vous connectant avec vos identifiants. Utilisez l'email comme identifiant.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">POST http://127.0.0.1:8000/api/auth/token/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "email": "john@example.com",
+  "password": "motdepasse123"
+}</pre>
+                    </div>
+                    <div class="response-example">
+                        <div class="response-title">Réponse attendue (200 OK)</div>
+                        <div class="code-block">
+<pre>{
+  "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Rafraîchir le token</p>
+                    <p>Obtenez un nouveau token d'accès en utilisant le token de rafraîchissement.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">POST http://127.0.0.1:8000/api/auth/token/refresh/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}</pre>
+                    </div>
+                    <div class="response-example">
+                        <div class="response-title">Réponse attendue (200 OK)</div>
+                        <div class="code-block">
+<pre>{
+  "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="produits" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    Produits
+                </h2>
+                <div class="card">
+                    <p class="card-title">Endpoints disponibles</p>
+                    <table class="endpoint-table">
+                        <thead>
+                            <tr>
+                                <th>Méthode</th>
+                                <th>Endpoint</th>
+                                <th>URL Postman</th>
+                                <th>Description</th>
+                                <th>Auth</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method-badge method-get">GET</span></td>
+                                <td><span class="endpoint-url">/api/products/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/products/</code></td>
+                                <td>Lister tous les produits</td>
+                                <td>Non</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-post">POST</span></td>
+                                <td><span class="endpoint-url">/api/products/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/products/</code></td>
+                                <td>Créer un nouveau produit</td>
+                                <td>Oui</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-get">GET</span></td>
+                                <td><span class="endpoint-url">/api/products/&lt;id&gt;/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/products/1/</code></td>
+                                <td>Voir les détails d'un produit</td>
+                                <td>Non</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-patch">PATCH</span></td>
+                                <td><span class="endpoint-url">/api/products/&lt;id&gt;/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/products/1/</code></td>
+                                <td>Modifier un produit (propriétaire)</td>
+                                <td>Oui</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">DELETE</span></td>
+                                <td><span class="endpoint-url">/api/products/&lt;id&gt;/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/products/1/</code></td>
+                                <td>Supprimer un produit (propriétaire)</td>
+                                <td>Oui</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Schéma de données - Produit</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Modèle Product</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "id": 1,
+  "name": "Nom du produit",
+  "description": "Description du produit",
+  "price": 29.99,
+  "quantity": 100,
+  "image": "url_image.jpg",
+  "owner_username": "johndoe",
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-01-01T00:00:00Z"
+}</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Créer un produit</p>
+                    <p>Exemple de requête pour créer un nouveau produit. Pour l'upload d'images, utilisez <code>multipart/form-data</code> au lieu de JSON :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">POST /api/products/ (avec image)</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>// Headers
+Content-Type: multipart/form-data
+Authorization: Bearer &lt;access_token&gt;
+
+// Body (form-data)
+name: "Produit exemple"
+description: "Description détaillée du produit"
+price: 49.99
+quantity: 50
+image: [fichier image]</pre>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-box-title">Note importante</div>
+                        <p>Pour l'upload d'images, le Content-Type doit être <code>multipart/form-data</code> et non <code>application/json</code>. L'image sera stockée dans le dossier <code>media/products/</code>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profil" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Profil Utilisateur
+                </h2>
+                <div class="card">
+                    <p class="card-title">Endpoints disponibles</p>
+                    <table class="endpoint-table">
+                        <thead>
+                            <tr>
+                                <th>Méthode</th>
+                                <th>Endpoint</th>
+                                <th>URL Postman</th>
+                                <th>Description</th>
+                                <th>Auth</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method-badge method-get">GET</span></td>
+                                <td><span class="endpoint-url">/api/auth/profile/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/profile/</code></td>
+                                <td>Voir le profil de l'utilisateur connecté</td>
+                                <td>Oui</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-patch">PATCH</span></td>
+                                <td><span class="endpoint-url">/api/auth/profile/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/profile/</code></td>
+                                <td>Modifier le profil</td>
+                                <td>Oui</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">DELETE</span></td>
+                                <td><span class="endpoint-url">/api/auth/profile/</span></td>
+                                <td><code>http://127.0.0.1:8000/api/auth/profile/</code></td>
+                                <td>Supprimer le compte</td>
+                                <td>Oui</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Schéma de données - Profil</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Modèle User</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "id": 1,
+  "username": "johndoe",
+  "email": "john@example.com",
+  "first_name": "John",
+  "last_name": "Doe"
+}</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Modifier le profil</p>
+                    <p>Exemple de requête pour modifier le profil :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">PATCH /api/auth/profile/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "first_name": "John",
+  "last_name": "Doe"
+}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="exemples" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 6"/>
+                    </svg>
+                    Exemples d'utilisation
+                </h2>
+                <div class="card">
+                    <p class="card-title">Récupérer la liste des produits</p>
+                    <p>Exemple de requête JavaScript avec fetch :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">GET http://127.0.0.1:8000/api/products/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>fetch("http://127.0.0.1:8000/api/products/")
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Erreur:', error));</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Créer un produit avec authentification</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">POST http://127.0.0.1:8000/api/products/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>const accessToken = "votre_access_token";
+
+fetch("http://127.0.0.1:8000/api/products/", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${accessToken}`
+  },
+  body: JSON.stringify({
+    "name": "Produit exemple",
+    "description": "Description du produit",
+    "price": 29.99,
+    "quantity": 50
+  })
+})
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Erreur:', error));</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Accéder au profil utilisateur</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">GET http://127.0.0.1:8000/api/auth/profile/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>const accessToken = "votre_access_token";
+
+fetch("http://127.0.0.1:8000/api/auth/profile/", {
+  method: "GET",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`
+  }
+})
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Erreur:', error));</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Modifier un produit (propriétaire uniquement)</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">PATCH http://127.0.0.1:8000/api/products/1/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>const accessToken = "votre_access_token";
+
+fetch("http://127.0.0.1:8000/api/products/1/", {
+  method: "PATCH",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${accessToken}`
+  },
+  body: JSON.stringify({
+    "price": 39.99,
+    "quantity": 25
+  })
+})
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Erreur:', error));</pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{% static 'frontend/js/main.js' %}"></script>
+</body>
+</html>
