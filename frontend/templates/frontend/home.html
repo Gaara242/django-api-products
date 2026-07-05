@@ -34,6 +34,7 @@
             <div class="sidebar-section">
                 <div class="sidebar-section-title">Ressources</div>
                 <ul class="sidebar-nav">
+                    <li><a href="#bonnes-pratiques">Bonnes Pratiques</a></li>
                     <li><a href="#produits">Produits</a></li>
                     <li><a href="#profil">Profil Utilisateur</a></li>
                     <li><a href="#exemples">Exemples</a></li>
@@ -202,6 +203,100 @@
 }</pre>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section id="bonnes-pratiques" class="section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Bonnes Pratiques API
+                </h2>
+                <div class="card">
+                    <p class="card-title">Validation des données entrantes</p>
+                    <p>Toutes les données envoyées à l'API sont validées selon les règles suivantes :</p>
+                    <ul style="margin-left: 20px; margin-top: 12px; color: var(--text-secondary);">
+                        <li style="margin-bottom: 8px;">**Champs requis** : Certains champs sont obligatoires (ex: username, email, password)</li>
+                        <li style="margin-bottom: 8px;">**Types de données** : Les types doivent correspondre (ex: price doit être un nombre)</li>
+                        <li style="margin-bottom: 8px;">**Format** : Les emails doivent avoir un format valide, les mots de passe minimum 8 caractères</li>
+                        <li style="margin-bottom: 8px;">**Longueur** : Les champs textes ont des limites de longueur maximale</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Messages d'erreur clairs</p>
+                    <p>L'API retourne des messages d'erreur détaillés pour faciliter le debugging :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Exemple de réponse d'erreur</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>{
+  "error": "Validation failed",
+  "details": {
+    "email": ["This field is required."],
+    "password": ["Password must be at least 8 characters."]
+  },
+  "status_code": 400
+}</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Codes HTTP standards</p>
+                    <p>L'API respecte les codes HTTP standards pour indiquer le statut des requêtes :</p>
+                    <table class="endpoint-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Signification</th>
+                                <th>Utilisation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method-badge method-get">200</span></td>
+                                <td>OK</td>
+                                <td>Requête réussie (GET, PUT, PATCH)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-post">201</span></td>
+                                <td>Created</td>
+                                <td>Ressource créée avec succès (POST)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-patch">204</span></td>
+                                <td>No Content</td>
+                                <td>Suppression réussie (DELETE)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">400</span></td>
+                                <td>Bad Request</td>
+                                <td>Données invalides ou mal formatées</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">401</span></td>
+                                <td>Unauthorized</td>
+                                <td>Token manquant ou invalide</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">403</span></td>
+                                <td>Forbidden</td>
+                                <td>Permission insuffisante</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">404</span></td>
+                                <td>Not Found</td>
+                                <td>Ressource non trouvée</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method-badge method-delete">500</span></td>
+                                <td>Server Error</td>
+                                <td>Erreur interne du serveur</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
@@ -388,6 +483,35 @@ image: [fichier image]</pre>
   "first_name": "John",
   "last_name": "Doe"
 }</pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p class="card-title">Supprimer le compte</p>
+                    <p>Exemple de requête pour supprimer le compte utilisateur. Cette action est irréversible :</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">DELETE /api/auth/profile/</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                        </div>
+<pre>const accessToken = "votre_access_token";
+
+fetch("http://127.0.0.1:8000/api/auth/profile/", {
+  method: "DELETE",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`
+  }
+})
+  .then(response => {
+    if (response.status === 204) {
+      console.log("Compte supprimé avec succès");
+    }
+  })
+  .catch(error => console.error('Erreur:', error));</pre>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-box-title">Attention</div>
+                        <p>La suppression du compte est irréversible. Toutes les données associées seront perdues.</p>
                     </div>
                 </div>
             </section>
