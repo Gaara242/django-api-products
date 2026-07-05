@@ -8,7 +8,7 @@ class ProductListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ["id", "name", "price", "image", "owner_username", "created_at"]
+        fields = ["id", "name", "price", "owner_username", "created_at"]
         read_only_fields = ["id", "created_at"]
 
 
@@ -17,7 +17,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ["id", "name", "description", "price", "image", "owner_username", "quantity", "created_at", "updated_at"]
+        fields = ["id", "name", "description", "price", "owner_username", "quantity", "created_at", "updated_at"]
         read_only_fields = ["id", "created_at", "updated_at"]
 
     def validate_name(self, value):
@@ -44,16 +44,4 @@ class ProductSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("La quantité ne peut pas être négative.")
         if value > 1000000:
             raise serializers.ValidationError("La quantité ne peut pas dépasser 1,000,000.")
-        return value
-
-    def validate_image(self, value):
-        if value:
-            # Vérification de la taille du fichier (max 5MB)
-            if value.size > 5 * 1024 * 1024:
-                raise serializers.ValidationError("L'image ne peut pas dépasser 5MB.")
-            # Vérification de l'extension
-            allowed_extensions = ['jpg', 'jpeg', 'png', 'gif', 'webp']
-            ext = value.name.split('.')[-1].lower()
-            if ext not in allowed_extensions:
-                raise serializers.ValidationError("Format d'image non supporté. Formats acceptés: jpg, jpeg, png, gif, webp.")
         return value
